@@ -64,7 +64,7 @@ namespace Infrastructure.Migrations
                             Company = "TechCorp",
                             Description = "Build web apps",
                             Location = "Remote",
-                            PostedAt = new DateTime(2026, 4, 10, 4, 42, 39, 451, DateTimeKind.Utc).AddTicks(7133),
+                            PostedAt = new DateTime(2026, 4, 15, 14, 52, 54, 798, DateTimeKind.Utc).AddTicks(6173),
                             SkillsRequired = "c#,.net,angular,sql,git",
                             Title = "Full Stack Developer"
                         },
@@ -74,7 +74,7 @@ namespace Infrastructure.Migrations
                             Company = "WebStudio",
                             Description = "Build UI",
                             Location = "Bangalore",
-                            PostedAt = new DateTime(2026, 4, 10, 4, 42, 39, 451, DateTimeKind.Utc).AddTicks(7140),
+                            PostedAt = new DateTime(2026, 4, 15, 14, 52, 54, 798, DateTimeKind.Utc).AddTicks(6180),
                             SkillsRequired = "angular,typescript,html,css,javascript",
                             Title = "Frontend Developer"
                         },
@@ -84,7 +84,7 @@ namespace Infrastructure.Migrations
                             Company = "DataSoft",
                             Description = "API development",
                             Location = "Chennai",
-                            PostedAt = new DateTime(2026, 4, 10, 4, 42, 39, 451, DateTimeKind.Utc).AddTicks(7142),
+                            PostedAt = new DateTime(2026, 4, 15, 14, 52, 54, 798, DateTimeKind.Utc).AddTicks(6183),
                             SkillsRequired = "c#,.net,sql,rest api,entity framework",
                             Title = "Backend Developer"
                         },
@@ -94,7 +94,7 @@ namespace Infrastructure.Migrations
                             Company = "AI Labs",
                             Description = "ML pipelines",
                             Location = "Remote",
-                            PostedAt = new DateTime(2026, 4, 10, 4, 42, 39, 451, DateTimeKind.Utc).AddTicks(7144),
+                            PostedAt = new DateTime(2026, 4, 15, 14, 52, 54, 798, DateTimeKind.Utc).AddTicks(6185),
                             SkillsRequired = "python,sql,docker,aws,git",
                             Title = "Python Developer"
                         },
@@ -104,7 +104,7 @@ namespace Infrastructure.Migrations
                             Company = "CloudBase",
                             Description = "CI/CD pipelines",
                             Location = "Hyderabad",
-                            PostedAt = new DateTime(2026, 4, 10, 4, 42, 39, 451, DateTimeKind.Utc).AddTicks(7146),
+                            PostedAt = new DateTime(2026, 4, 15, 14, 52, 54, 798, DateTimeKind.Utc).AddTicks(6186),
                             SkillsRequired = "docker,kubernetes,azure,aws,git",
                             Title = "DevOps Engineer"
                         });
@@ -231,6 +231,14 @@ namespace Infrastructure.Migrations
                         .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Role")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 

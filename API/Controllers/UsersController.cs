@@ -22,6 +22,19 @@ public class UsersController : ControllerBase
         return Ok(new UserDto { Id = user.Id, Name = user.Name, Email = user.Email });
     }
 
+    [HttpGet]
+    public async Task<IActionResult> GetAll()
+    {
+        var users = await _repo.GetAllAsync();
+        var userDtos = users.Select(user => new UserDto
+        {
+            Id = user.Id,
+            Name = user.Name,
+            Email = user.Email
+        });
+        return Ok(userDtos);
+    }
+
     [HttpGet("{id}")]
     public async Task<IActionResult> Get(int id)
     {
